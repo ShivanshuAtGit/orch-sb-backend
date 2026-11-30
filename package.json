@@ -1,0 +1,12 @@
+{
+  "name": "orch-sb-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A tiny items API: the backend half of orch's two-repo test bed.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
