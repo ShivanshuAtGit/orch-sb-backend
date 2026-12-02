@@ -1,5 +1,5 @@
 import http from 'node:http';
-import { listItems } from './items.js';
+import { listItems, resolveFilter } from './items.js';
 
 const port = Number(process.env.PORT ?? 4100);
 
@@ -9,7 +9,7 @@ http
     res.setHeader('Access-Control-Allow-Origin', '*');
     if (url.pathname === '/items') {
       res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify(listItems(url.searchParams.get('kind') ?? undefined)));
+      res.end(JSON.stringify(listItems(resolveFilter(url.searchParams))));
       return;
     }
     res.statusCode = 404;
